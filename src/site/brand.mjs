@@ -1,0 +1,9 @@
+export const origin = "https://liby.github.io";
+export const title = "Bryan Lee's blog";
+export const headline = "Don't make me think.";
+export const description = "What I cannot create, I do not understand.";
+export const pageSize = 6;
+export const appName = "Bryan Lee's Blog";
+export const shortName = "Bryan";
+export const language = "zh-CN";
+export const measurementId = "G-D5L27NK26B";

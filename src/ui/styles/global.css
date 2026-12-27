@@ -1,0 +1,237 @@
+@font-face {
+  font-family: Merriweather;
+  font-weight: 700;
+  font-display: optional;
+  src: url("typeface-merriweather/files/merriweather-latin-700.woff2") format("woff2");
+}
+
+:root {
+  --background: #fafafa;
+  --ink: #000;
+  --text: #08080b;
+  --accent: #6166dc;
+  --grey: #73737d;
+  --card: #fff;
+  --rule: rgb(8 8 11 / 15%);
+  --gradient: linear-gradient(transparent, #d9dbe0);
+  --serif: Merriweather, Georgia, "PingFang SC", serif;
+  --sans:
+    -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue", Helvetica, Ubuntu, Roboto,
+    Noto, "Segoe UI", Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111216;
+  --ink: #fff;
+  --text: #fff;
+  --accent: #e9daac;
+  --card: #1d2128;
+  --rule: rgb(255 255 255 / 20%);
+  --gradient: linear-gradient(transparent, rgb(66 81 98 / 36%));
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  font: 16px/1.4 var(--sans);
+  background: var(--gradient) bottom / 100% 590px no-repeat var(--background);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+button,
+.controls,
+.social,
+.top,
+footer {
+  display: flex;
+  align-items: center;
+}
+button {
+  justify-content: center;
+}
+img,
+svg {
+  display: block;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.wrap {
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: 40px;
+}
+.top,
+footer {
+  justify-content: space-between;
+}
+.top {
+  padding-top: 100px;
+}
+.controls button {
+  margin-left: 30px;
+  width: 40px;
+  height: 25px;
+  opacity: 0.5;
+  position: relative;
+}
+.back {
+  display: none;
+}
+@media (max-width: 540px) {
+  .top:has(.back[href]) .controls {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .top:has(.back[href]) [data-copy] {
+    display: none;
+  }
+  .back[href] {
+    display: block;
+    width: 32px;
+    text-align: center;
+    font: 300 28px/32px var(--sans);
+  }
+}
+.controls button:hover {
+  opacity: 1;
+}
+.controls [role="status"] {
+  position: absolute;
+  top: -32px;
+  width: max-content;
+  font-size: 14px;
+}
+[data-theme-toggle] span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: currentColor;
+  mask: radial-gradient(circle at 85% 15%, transparent 11px, black 12px);
+}
+[data-theme="dark"] [data-theme-toggle] span {
+  mask: none;
+  transform: scale(0.55);
+  box-shadow:
+    0 -21px 0 -9px,
+    0 21px 0 -9px,
+    21px 0 0 -9px,
+    -21px 0 0 -9px,
+    15px 15px 0 -9px,
+    -15px 15px 0 -9px,
+    15px -15px 0 -9px,
+    -15px -15px 0 -9px;
+}
+.social {
+  gap: 32px;
+  color: var(--grey);
+}
+.social a:hover {
+  color: var(--ink);
+}
+footer {
+  margin-top: 140px;
+  padding-bottom: 80px;
+  color: var(--grey);
+  flex-wrap: wrap;
+}
+footer .social svg {
+  display: inline;
+  vertical-align: middle;
+}
+footer a[rel="author"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer::before {
+  content: "";
+  width: 100%;
+  margin-bottom: 50px;
+  border-top: 1px solid var(--rule);
+}
+@media (max-width: 1280px), (max-height: 800px) {
+  .top {
+    padding-top: 50px;
+  }
+}
+@media (max-width: 1070px) {
+  .wrap {
+    max-width: 850px;
+  }
+}
+@media (max-width: 735px) {
+  .wrap {
+    padding-inline: 20px;
+    max-width: 527px;
+  }
+  .top,
+  .intro {
+    padding-inline: 40px;
+    max-width: 567px;
+  }
+  .controls button {
+    margin-left: 10px;
+    transform: scale(0.708);
+  }
+  footer {
+    margin-top: 60px;
+    padding-bottom: 100px;
+    flex-direction: column;
+  }
+  footer::before {
+    margin-bottom: 60px;
+  }
+  footer > :first-child {
+    margin-bottom: 80px;
+  }
+  .social {
+    gap: 44px;
+  }
+}
+@media (max-width: 540px) {
+  .wrap {
+    max-width: none;
+  }
+  .top .controls {
+    margin-right: -5px;
+  }
+  .top a {
+    min-width: 0;
+  }
+  .top svg {
+    max-width: 100%;
+  }
+  footer {
+    margin-top: 0;
+    padding-bottom: 50px;
+  }
+  footer > :first-child {
+    margin-block: 120px 100px;
+  }
+  footer::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    transition: none !important;
+  }
+}

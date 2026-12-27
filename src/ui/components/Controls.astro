@@ -1,0 +1,20 @@
+---
+import Copy from "../../assets/copy.svg";
+---
+
+<div class="controls">
+  <button aria-label="Copy URL to clipboard" data-copy>
+    <Copy />
+    <span role="status"></span>
+  </button>
+  <button aria-label="Toggle dark and light mode" data-theme-toggle>
+    <span></span>
+  </button>
+</div>
+
+<script>
+  import { copy } from "../copy";
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    button.onclick = () => copy(location.href, button.querySelector("span")!);
+  }
+</script>

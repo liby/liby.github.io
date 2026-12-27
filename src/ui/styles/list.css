@@ -1,0 +1,98 @@
+.headline {
+  margin-block: 100px 40px;
+  font-size: 52px;
+  line-height: 1.15;
+  font-weight: 600;
+  max-width: 500px;
+}
+.layouts {
+  display: flex;
+  gap: 30px;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+.layouts button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.layouts button:hover {
+  background: var(--rule);
+}
+.layouts svg {
+  fill: currentColor;
+  opacity: 0.25;
+}
+.layouts button[aria-pressed="true"] svg {
+  opacity: 1;
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: 35px 110px;
+  text-align: center;
+  font-family: "SF Pro Display", var(--sans);
+}
+.profile img {
+  width: 164px;
+  height: 164px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--background);
+  box-shadow: 0 16px 31px rgb(0 0 0 / 15%);
+  margin-bottom: 35px;
+}
+.profile h1 {
+  font-size: 38px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.profile p {
+  max-width: 450px;
+  color: var(--grey);
+  font-size: 18px;
+}
+.profile .social {
+  margin-top: 35px;
+  height: 22px;
+}
+.archive {
+  text-align: center;
+}
+.listing:not(.archive) nav {
+  margin-top: 95px;
+}
+@media (max-width: 1070px) {
+  .headline {
+    font-size: 38px;
+  }
+}
+@media (max-width: 735px) {
+  .headline {
+    margin-bottom: 100px;
+  }
+  .layouts {
+    display: none;
+  }
+  .profile img {
+    width: 146px;
+    height: 146px;
+  }
+  .archive nav {
+    margin-top: 60px;
+  }
+}
+@media (max-width: 540px) {
+  .headline {
+    font-size: 32px;
+  }
+  .profile img {
+    width: 136px;
+    height: 136px;
+    margin-bottom: 25px;
+  }
+  .profile p {
+    font-size: 14px;
+  }
+}
