@@ -1,0 +1,55 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement.dataset;
+    const themeKey = "theme-ui-color-mode";
+    const layoutKey = "gridLayout";
+
+    function sync() {
+      const dark = root.theme === "dark";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#111216" : "#fafafa";
+      for (const toggle of document.querySelectorAll("[data-theme-toggle]")) {
+        toggle.ariaPressed = String(dark);
+      }
+      for (const button of document.querySelectorAll("[data-layout-choice]")) {
+        button.ariaPressed = String(button.dataset.layoutChoice === root.layout);
+      }
+    }
+
+    function restore() {
+      try {
+        root.theme = localStorage.getItem(themeKey) || "light";
+        root.layout = localStorage.getItem(layoutKey) || "tiles";
+      } catch {
+        root.theme = "light";
+        root.layout = "tiles";
+      }
+      sync();
+    }
+
+    function save(key, value) {
+      sync();
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Storage can be disabled while reading.
+      }
+    }
+
+    restore();
+    document.addEventListener("DOMContentLoaded", sync);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) restore();
+    });
+    window.addEventListener("storage", restore);
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (button?.hasAttribute("data-theme-toggle")) {
+        root.theme = root.theme === "dark" ? "light" : "dark";
+        save(themeKey, root.theme);
+      } else if (button?.dataset.layoutChoice) {
+        root.layout = button.dataset.layoutChoice;
+        save(layoutKey, root.layout);
+      }
+    });
+  })();
+</script>

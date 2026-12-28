@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { articlePages, profilePath } from "../site/routes";
+import Layout from "../site/Layout.astro";
+import Cards from "../ui/components/Cards.astro";
+import Selection from "../ui/components/Selection.astro";
+import Controls from "../ui/components/Controls.astro";
+import DateLine from "../ui/components/DateLine.astro";
+import "../ui/styles/article.css";
+
+export const getStaticPaths = articlePages;
+
+const { author, owner, post, info, more } = Astro.props;
+const { Content } = await render(post);
+const { title, hero, excerpt, date, minutes } = info;
+---
+
+<Layout
+  owner={owner}
+  author={author}
+  heading={title}
+  image={hero.src}
+  summary={excerpt}
+  date={date}
+>
+  <header class="post">
+    <h1>{title}</h1>
+    <div class="byline">
+      <a href={profilePath(author)}>
+        <Image src={author.avatar} width={50} alt="" loading="eager" />
+        <strong>{author.name}</strong>
+        <span>,&nbsp;</span>
+      </a>
+      <DateLine date={date} minutes={minutes} />
+    </div>
+  </header>
+  <div class="progress" aria-hidden="true">
+    <span></span>
+  </div>
+  <Image
+    class="hero"
+    id="ArticleImage__Hero"
+    src={hero}
+    alt=""
+    priority
+    quality={88}
+    width={944}
+    widths={[480, 944, 1888]}
+    sizes="(max-width: 944px) 100vw, 944px"
+  />
+  <Controls />
+  <div class="reading">
+    <article>
+      <Content />
+    </article>
+  </div>
+  <Selection />
+  <dialog>
+    <button aria-label="Close image">
+      <img alt="" />
+    </button>
+  </dialog>
+  {more.length > 0 && (
+    <section class="wrap related">
+      <h2>More articles from {author.name}</h2>
+      <Cards posts={more} variant="related" />
+    </section>
+  )}
+</Layout>
+<script src="../ui/article.ts"></script>

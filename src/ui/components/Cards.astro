@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import type { Summary } from "../../site/routes";
+import DateLine from "./DateLine.astro";
+import "../styles/cards.css";
+interface Props {
+  posts: Summary[];
+  variant: "home" | "author" | "related";
+}
+---
+
+<div class="cards" data-cards={Astro.props.variant}>
+  {Astro.props.posts.map((post, i) => (
+    <a class="card" href={post.href}>
+      <Image
+        src={post.hero}
+        alt=""
+        width={800}
+        widths={[480, 800, 1300]}
+        sizes="(max-width: 735px) 100vw, (max-width: 1280px) 50vw, 653px"
+        loading={i < 2 ? "eager" : "lazy"}
+        quality={85}
+      />
+      <div>
+        <h2>{post.title}</h2>
+        {post.excerpt && <p>{post.excerpt}</p>}
+        <DateLine date={post.date} minutes={post.minutes} />
+      </div>
+    </a>
+  ))}
+</div>

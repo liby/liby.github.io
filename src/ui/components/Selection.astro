@@ -1,0 +1,94 @@
+---
+import Twitter from "../../assets/twitter.svg";
+import LinkedIn from "../../assets/linkedin.svg";
+import Copy from "../../assets/copy.svg";
+---
+
+<div class="selection" hidden>
+  Share:
+  <a aria-label="Share on Twitter" target="_blank" rel="noopener noreferrer">
+    <Twitter />
+  </a>
+  <a aria-label="Share on LinkedIn" target="_blank" rel="noopener noreferrer">
+    <LinkedIn />
+  </a>
+  <button aria-label="Copy selected text">
+    <Copy />
+    <span role="status"></span>
+  </button>
+</div>
+
+<script>
+  import { copy } from "../copy";
+
+  const menu = document.querySelector<HTMLElement>(".selection")!;
+  const [twitter, linkedIn] = menu.querySelectorAll("a");
+  const button = menu.querySelector("button")!;
+  menu.onmousedown = (event) => event.preventDefault();
+
+  function update() {
+    const selection = getSelection();
+    menu.hidden = true;
+    if (!selection || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const article = document.querySelector("article")!;
+    if (!article.contains(range.commonAncestorContainer)) return;
+    for (const block of article.querySelectorAll("pre")) {
+      if (range.intersectsNode(block)) return;
+    }
+
+    const text = selection.toString();
+    const url = location.href;
+    const tweet = `"${text}" — ${url}`;
+    if (tweet.length <= 280) {
+      twitter.href = "https://twitter.com/intent/tweet?" + new URLSearchParams({ text: tweet });
+    } else {
+      twitter.removeAttribute("href");
+    }
+    linkedIn.href =
+      "https://www.linkedin.com/shareArticle?" +
+      new URLSearchParams({ mini: "true", url, summary: text, title: text });
+    button.onclick = () => copy(text, button.querySelector("span")!);
+    const rect = range.getBoundingClientRect();
+    menu.hidden = false;
+    const x = rect.left + (rect.width - menu.offsetWidth) / 2;
+    menu.style.left = Math.max(0, Math.min(x, innerWidth - menu.offsetWidth)) + "px";
+    menu.style.top = scrollY + rect.top - menu.offsetHeight - 5 + "px";
+  }
+
+  document.addEventListener("selectionchange", update);
+  window.addEventListener("resize", update);
+</script>
+
+<style>
+  .selection {
+    position: absolute;
+    z-index: 1;
+    background: var(--ink);
+    color: var(--background);
+    padding: 7px 16px;
+    border-radius: 5px;
+    width: 225px;
+    height: 46px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .selection:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  a:not([href]) {
+    opacity: 0.35;
+  }
+  button {
+    border-left: 1px solid;
+    padding-left: 12px;
+  }
+  [role="status"] {
+    position: absolute;
+    bottom: 100%;
+    background: var(--ink);
+    font-size: 13px;
+  }
+</style>

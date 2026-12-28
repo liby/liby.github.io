@@ -1,0 +1,76 @@
+---
+interface Props {
+  page: number;
+  urls: string[];
+}
+const { page, urls } = Astro.props;
+---
+
+<nav aria-label="Pagination">
+  {page > 1 && (
+    <a rel="prev" href={urls[page - 2]}>
+      Prev
+    </a>
+  )}
+  {urls.map((url, i) => (
+    <a href={url} aria-current={page === i + 1 ? "page" : undefined}>
+      {i + 1}
+    </a>
+  ))}
+  <span>
+    {page} of {urls.length}
+  </span>
+  {page < urls.length && (
+    <a rel="next" href={urls[page]}>
+      Next
+    </a>
+  )}
+</nav>
+
+<style>
+  nav {
+    display: inline-flex;
+    align-items: center;
+  }
+  nav a {
+    font-size: 18px;
+    line-height: 1;
+    padding: 20px;
+  }
+  nav a:first-child {
+    padding-left: 0;
+  }
+  nav a:last-child {
+    padding-right: 0;
+  }
+  nav a[rel] {
+    font-weight: 600;
+  }
+  nav a:not([aria-current], [rel], :hover, :focus) {
+    opacity: 0.3;
+  }
+  nav a:hover,
+  nav a:focus {
+    text-decoration: underline;
+  }
+  nav span {
+    display: none;
+  }
+  @media (max-width: 735px) {
+    nav a:not([rel]) {
+      display: none;
+    }
+    nav {
+      position: relative;
+      left: -15px;
+    }
+    nav a[rel],
+    nav span {
+      display: grid;
+      place-items: center;
+      width: 68px;
+      height: 68px;
+      padding: 0;
+    }
+  }
+</style>

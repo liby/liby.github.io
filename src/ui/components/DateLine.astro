@@ -1,0 +1,18 @@
+---
+function dateLabel(date: Date) {
+  const day = date.getUTCDate();
+  const suffix = (day >= 11 && day <= 13 ? null : ["th", "st", "nd", "rd"][day % 10]) ?? "th";
+  const month = date.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  return month + " " + day + suffix + ", " + date.getUTCFullYear();
+}
+
+interface Props {
+  date: Date;
+  minutes: number;
+}
+const { date, minutes } = Astro.props;
+---
+
+<time datetime={date.toISOString()}>
+  {dateLabel(date)} · {minutes} min read
+</time>

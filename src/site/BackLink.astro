@@ -1,0 +1,23 @@
+---
+interface Props {
+  article: boolean;
+}
+---
+
+<a class="back" data-article={Astro.props.article ? "" : undefined} aria-label="Back to articles">
+  ×
+</a>
+<script is:inline>
+  if (document.referrer) {
+    const previous = new URL(document.referrer);
+    const back = document.querySelector(".back");
+    if (
+      previous.origin === location.origin &&
+      (/^\/(?:page\/\d+\/?)?$/.test(previous.pathname) ||
+        (back.hasAttribute("data-article") &&
+          /^\/authors\/[^/]+(?:\/page\/\d+)?\/?$/.test(previous.pathname)))
+    ) {
+      back.href = previous.href;
+    }
+  }
+</script>

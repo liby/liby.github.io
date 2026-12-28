@@ -1,0 +1,64 @@
+---
+import type { ComponentProps } from "astro/types";
+import "../ui/styles/global.css";
+import serif from "typeface-merriweather/files/merriweather-latin-700.woff2?url";
+import Controls from "../ui/components/Controls.astro";
+import Social from "../ui/components/Social.astro";
+import Preferences from "../ui/components/Preferences.astro";
+import Analytics from "../integrations/Analytics.astro";
+import BackLink from "./BackLink.astro";
+import Metadata from "./Metadata.astro";
+import { language, measurementId } from "./brand.mjs";
+import { quotePath } from "./icons";
+import { profilePath } from "./routes";
+
+type Props = ComponentProps<typeof Metadata>;
+const { owner, author, date } = Astro.props;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <Metadata {...Astro.props} />
+    <Preferences />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="/" aria-label="Navigate back to the homepage">
+        <svg width="200" height="32" fill="currentColor">
+          <svg x="2" y="5" width="22" height="22" viewBox="1 1 14 14">
+            <path d={quotePath} />
+          </svg>
+          <text font-weight="bold" y="21" x="33">Bryan</text>
+          <text y="21" x="83" fill="var(--surname, var(--grey))">Lee</text>
+        </svg>
+      </a>
+      <Controls />
+      {author && <BackLink article={!!date} />}
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div>
+        © 2020–{new Date().getUTCFullYear()}{" "}
+        <a rel="author" href={profilePath(owner)}>
+          {owner.name}
+        </a>
+      </div>
+      <Social urls={owner.social} />
+    </footer>
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline>
+          if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+        </script>
+        <Analytics id={measurementId} />
+      </>
+    )}
+  </body>
+</html>

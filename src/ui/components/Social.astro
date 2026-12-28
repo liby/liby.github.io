@@ -1,0 +1,19 @@
+---
+import GitHub from "../../assets/github.svg";
+import Twitter from "../../assets/twitter.svg";
+interface Props {
+  urls: string[];
+}
+---
+
+<div class="social">
+  {Astro.props.urls.map((url) => {
+    const github = new URL(url).hostname === "github.com";
+    const Icon = github ? GitHub : Twitter;
+    return (
+      <a href={url} target="_blank" rel="noopener nofollow" aria-label={github ? "GitHub" : "X"}>
+        <Icon />
+      </a>
+    );
+  })}
+</div>

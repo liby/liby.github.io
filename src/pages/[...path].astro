@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import { headline } from "../site/brand.mjs";
+import { articles } from "../content/posts";
+import { archives, summary } from "../site/routes";
+import Pagination from "../ui/components/Pagination.astro";
+import Layout from "../site/Layout.astro";
+import Social from "../ui/components/Social.astro";
+import Cards from "../ui/components/Cards.astro";
+import Tiles from "../assets/tiles.svg";
+import Rows from "../assets/rows.svg";
+import "../ui/styles/list.css";
+
+export async function getStaticPaths() {
+  return (await archives(await articles())).map(({ path, props }) => ({
+    params: { path: path.slice(1) || undefined },
+    props: { ...props, posts: props.posts.map(summary) },
+  }));
+}
+
+const { author, owner, page, urls, posts } = Astro.props;
+---
+
+<Layout
+  owner={owner}
+  author={author}
+  heading={author?.name}
+  summary={author?.bio}
+  image={author?.avatar.src}
+>
+  {author ? (
+    <div class="wrap profile">
+      <Image src={author.avatar} alt="" width={328} loading="eager" />
+      <h1>{author.name}</h1>
+      <p>{author.bio}</p>
+      <Social urls={author.social} />
+    </div>
+  ) : (
+    <div class="wrap intro">
+      <h1 class="headline">{headline}</h1>
+    </div>
+  )}
+  <div class="wrap">
+    <div class:list={["listing", { archive: author }]}>
+      {!author && (
+        <div class="layouts">
+          <button aria-label="Show articles in Tile grid" data-layout-choice="tiles">
+            <Tiles />
+          </button>
+          <button aria-label="Show articles in Row grid" data-layout-choice="rows">
+            <Rows />
+          </button>
+        </div>
+      )}
+      <Cards posts={posts} variant={author ? "author" : "home"} />
+      {urls.length > 1 && <Pagination page={page} urls={urls} />}
+    </div>
+  </div>
+</Layout>

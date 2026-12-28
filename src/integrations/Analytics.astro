@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const host = Astro.site!.hostname;
+---
+
+<script define:vars={{ host, id }}>
+  if (
+    location.hostname === host &&
+    navigator.doNotTrack !== "1" &&
+    !/^\/(preview\/|do-not-track\/me\/too\/)/.test(location.pathname)
+  ) {
+    const script = document.createElement("script");
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", id, { anonymize_ip: true, cookie_expires: 0 });
+    document.head.append(script);
+  }
+</script>
