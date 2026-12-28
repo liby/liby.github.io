@@ -22,7 +22,7 @@ The folder name becomes the URL unless the front matter sets `slug`. Keep that U
 
 ## Preview and publish
 
-Use Node.js 24 and Bun 1.5.0. Run `bun install --frozen-lockfile --ignore-scripts`, then `bun run dev`. For a visual editor, run `bun run proxy` in a second terminal and open [Decap CMS](http://localhost:4321/admin/). It writes to your checkout.
+Use Node.js 26 and Bun 1.5.0. Run `bun install --frozen-lockfile --ignore-scripts`, then `bun run dev`. For a visual editor, run `bun run proxy` in a second terminal and open [Decap CMS](http://localhost:4321/admin/). It writes to your checkout.
 
 Run `bun run check && bun run build && bun test` before opening a pull request to `develop`. Use `bun run preview` to inspect the generated site. On a push to `develop`, GitHub Actions publishes the tested `dist` directory directly to GitHub Pages.
 
