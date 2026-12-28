@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { test } from "bun:test";
 import { XMLParser } from "fast-xml-parser";
+import sharp from "sharp";
 
 const site = "https://liby.github.io";
 const read = (path) => readFileSync("dist/" + path, "utf8");
 const onDisk = (url) => decodeURI(new URL(url, site).pathname);
 const xml = new XMLParser();
-const feed = xml.parse(read("rss.xml")).rss.channel.item;
+const { item: feed, image } = xml.parse(read("rss.xml")).rss.channel;
 const sitemap = xml.parse(read("sitemap.xml")).urlset.url.map((entry) => entry.loc);
 
 function elements(html, selector) {
@@ -106,6 +107,16 @@ test("external links open separately and internal links and assets resolve", () 
   ]) {
     assert.ok(existsSync("dist/" + path), path);
   }
+});
+
+test("site links share a wide image while the feed keeps its square icon", async () => {
+  const home = read("index.html");
+  const [cover] = elements(home, 'meta[property="og:image"]');
+  const [twitter] = elements(home, 'meta[name="twitter:image"]');
+  assert.equal(twitter.content, cover.content);
+  const { width, height } = await sharp("dist" + onDisk(cover.content)).metadata();
+  assert.deepEqual([width, height], [1200, 630]);
+  assert.equal(image.url, site + "/icons/icon-512x512.png");
 });
 
 test("the footer leads to the featured profile and uses its public accounts", () => {
