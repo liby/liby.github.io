@@ -102,7 +102,6 @@ test("external links open separately and internal links and assets resolve", () 
     "404.html",
     "404/index.html",
     "sw.js",
-    ".nojekyll",
     ...JSON.parse(read("manifest.webmanifest")).icons.map((icon) => icon.src),
   ]) {
     assert.ok(existsSync("dist/" + path), path);

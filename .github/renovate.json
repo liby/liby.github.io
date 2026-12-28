@@ -8,6 +8,11 @@
     {
       "depTypeList": ["devDependencies"],
       "automerge": true
+    },
+    {
+      "description": "Keep TypeScript compatible with astro check",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ],
   "extends": ["config:base"]
