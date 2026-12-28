@@ -108,6 +108,17 @@ test("external links open separately and internal links and assets resolve", () 
   }
 });
 
+test("both browser icons leave four pixels on each side at 32 px", async () => {
+  const icons = elements(read("index.html"), 'link[rel="icon"]');
+  assert.deepEqual(icons.map(({ type }) => type).sort(), ["image/png", "image/svg+xml"]);
+  for (const { href } of icons) {
+    const { info } = await sharp("dist" + onDisk(href))
+      .trim({ threshold: 1, lineArt: true })
+      .toBuffer({ resolveWithObject: true });
+    assert.deepEqual([info.width, info.height, info.trimOffsetLeft, info.trimOffsetTop], [24, 24, -4, -4]);
+  }
+});
+
 test("site links share a wide image while the feed keeps its square icon", async () => {
   const home = read("index.html");
   const [cover] = elements(home, 'meta[property="og:image"]');
