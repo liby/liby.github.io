@@ -108,6 +108,9 @@
   }
 }
 @media (max-width: 1070px) {
+  .card h2 {
+    -webkit-line-clamp: 3;
+  }
   [data-cards="author"] {
     padding: 0;
     background: none;
@@ -170,16 +173,14 @@
     box-shadow: none;
     margin: 0;
   }
-  .card h2,
-  .card p {
-    -webkit-line-clamp: 3;
-  }
   .card h2 {
+    -webkit-line-clamp: 4;
     font-size: 22px;
     margin-bottom: 10px;
     padding: 30px 20px 0;
   }
   .card p {
+    -webkit-line-clamp: 3;
     padding-inline: 20px;
     margin-bottom: 20px;
   }

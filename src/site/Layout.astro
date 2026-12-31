@@ -1,7 +1,7 @@
 ---
 import type { ComponentProps } from "astro/types";
 import "../ui/styles/global.css";
-import serif from "typeface-merriweather/files/merriweather-latin-700.woff2?url";
+import serif from "../assets/marginleaf-bold.woff2?url";
 import Controls from "../ui/components/Controls.astro";
 import Social from "../ui/components/Social.astro";
 import Preferences from "../ui/components/Preferences.astro";
@@ -28,12 +28,12 @@ const { owner, author, date } = Astro.props;
   </head>
   <body>
     <header class="wrap top">
-      <a href="/" aria-label="Navigate back to the homepage">
-        <svg width="200" height="32" fill="currentColor">
+      <a href="/" aria-label="Bryan Lee home">
+        <svg aria-hidden="true" width="200" height="32" fill="currentColor">
           <svg x="2" y="5" width="22" height="22" viewBox="1 1 14 14">
             <path d={quotePath} />
           </svg>
-          <text font-weight="bold" y="21" x="33">Bryan</text>
+          <text font-weight="bold" y="21" x="33">Bryan </text>
           <text y="21" x="83" fill="var(--surname, var(--grey))">Lee</text>
         </svg>
       </a>

@@ -11,23 +11,22 @@
     "build": "astro build && node scripts/offline.mjs",
     "dev": "astro dev",
     "preview": "astro preview --port 4322",
-    "check": "astro check",
+    "check": "astro sync && tsc --runExternalCode",
     "test": "bun test",
-    "proxy": "decap-server"
+    "proxy": "decap dev"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.5.1",
     "@astrojs/rss": "4.0.20",
     "@pierre/highlights": "0.7.0",
     "astro": "7.5.7",
-    "sharp": "0.35.6",
-    "typeface-merriweather": "1.1.13"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
-    "decap-server": "3.12.1",
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@decap/cli": "0.2.1",
     "fast-xml-parser": "5.12.2",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "packageManager": "bun@1.5.0"
 }

@@ -35,3 +35,4 @@ The [reading layout](src/ui) adapts [Novela](src/assets/LICENSE). The [Markdown 
 Commit only the original images used by a post or profile. Astro generates responsive sizes and app icons from those originals and the [favicon](src/site/icons.ts).
 
 Code is licensed under MIT. Articles are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+The [Marginleaf Bold webfont](src/assets/marginleaf-bold.woff2) uses the [SIL Open Font License 1.1](static/fonts/OFL.txt). See the [original font log](static/fonts/FONTLOG.txt).
