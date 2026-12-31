@@ -1,19 +1,14 @@
 {
-  "semanticCommits": true,
+  "semanticCommits": "enabled",
   "packageRules": [
     {
-      "updateTypes": ["minor", "patch", "pin", "digest"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
     },
     {
-      "depTypeList": ["devDependencies"],
+      "matchDepTypes": ["devDependencies"],
       "automerge": true
-    },
-    {
-      "description": "Keep TypeScript compatible with astro check",
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7"
     }
   ],
-  "extends": ["config:base"]
+  "extends": ["config:recommended"]
 }

@@ -1,8 +1,8 @@
 @font-face {
-  font-family: Merriweather;
+  font-family: Marginleaf;
   font-weight: 700;
   font-display: optional;
-  src: url("typeface-merriweather/files/merriweather-latin-700.woff2") format("woff2");
+  src: url("../../assets/marginleaf-bold.woff2") format("woff2");
 }
 
 :root {
@@ -14,7 +14,7 @@
   --card: #fff;
   --rule: rgb(8 8 11 / 15%);
   --gradient: linear-gradient(transparent, #d9dbe0);
-  --serif: Merriweather, Georgia, "PingFang SC", serif;
+  --serif: Marginleaf, Georgia, "PingFang SC", serif;
   --sans:
     -apple-system, BlinkMacSystemFont, "San Francisco", "Helvetica Neue", Helvetica, Ubuntu, Roboto,
     Noto, "Segoe UI", Arial, sans-serif;
